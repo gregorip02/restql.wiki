@@ -98,6 +98,8 @@ final class BookAuthorizer extends Authorizer
 }
 ```
 
+In this way, clients can only access the `books` resource using the GET method.
+
 ## **Permissive authorizers**
 
 If you don't want to define an authorizer for each resource in your schema, you could create a permissive authorizer that uses multiple resources.
