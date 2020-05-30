@@ -23,7 +23,7 @@ php artisan restql:schema
 This will create a config file in `config/restql.php` in which you must define
 your scheme.
 
-## **Scheme definition**
+## **Schema definition**
 
 The scheme is the starting point, you must define a list of models with
 those that RestQL can interact with. Also, you can set `middlewares` and` authorizers`
@@ -103,6 +103,24 @@ return [
   ]
   // ...
 ];
+```
+
+## **Use `RestqlAttributes` on your model**
+
+Add the RestQL trait in the models that you want to manipulate automatically.
+
+```php
+<?php
+
+use Illuminate\Database\Eloquent\Model;
+use Restql\Traits\RestqlAttributes;
+
+class Book extends Model
+{
+    use RestqlAttributes;
+
+    // ...
+}
 ```
 
 ## **Define your endpoint**
