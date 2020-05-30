@@ -1,10 +1,3 @@
-**Compatibility table.**
-
-| RestQL     | Laravel          |
-| ---------- | ---------------- |
-| 1.x        | 5.8.x, 6.x, 7.x  |
-| 2.x        | 5.8.x, 6.x, 7.x  |
-
 You can install the package from the terminal using composer.
 
 ```bash
