@@ -90,10 +90,24 @@ optimized and returns only the data needed for the customers.
   "data": {
     "books": [
       {
-        "name": "Free Software, Free Society.",
-        "published_at": "2004-11-11 00:00:00",
+        "title": "Eloquent JavaScript, Second Edition",
+        "published_at": "2014-12-14T00:00:00.000Z",
         "author": {
-          "Richard M. Stallman"
+          "name": "Marijn Haverbeke"
+        }
+      },
+      {
+        "title": "Learning JavaScript Design Patterns",
+        "published_at": "2012-07-01T00:00:00.000Z",
+        "author": {
+          "name": "Addy Osmani"
+        }
+      },
+      {
+        "title": "Speaking JavaScript",
+        "published_at": "2014-02-01T00:00:00.000Z",
+        "author": {
+          "name": "Axel Rauschmayer"
         }
       },
       // ...
