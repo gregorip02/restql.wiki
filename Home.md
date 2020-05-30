@@ -6,7 +6,7 @@ RestQL is an eloquent based data solver for your Laravel application.
 This package tries to adopt the good principles of **GraphQL** which
 they would allow its API clients to get only the data they need.
 
-<!-- ![RestQL Example](img/example.png) -->
+![RestQL Example](https://github.com/gregorip02/restql/blob/stable/docs/example.png|alt=octocat)
 
 This package uses **your settings** as the input schema to determine the shape
 in which the data is resolved, in addition, follow the principles **REST** to assume
