@@ -79,7 +79,7 @@ $query->take(10)->select(['subtitle']);
 ```
 In this case, you should not have problems if you send the data you want to receive first and then the amount of it.
 
-## **Access**
+### **Access**
 
 In certain clauses, access using specific HTTP methods is prohibited. for example, if you want to create resources you could not do it by sending your query using GET, instead, you should do it using POST. To define this, use the `$allowedVerbs` property as noted in the following code.
 
@@ -88,7 +88,7 @@ In certain clauses, access using specific HTTP methods is prohibited. for exampl
 
 // ...
 
-class MyClausule extends Clausule 
+class MyClausule extends Clausule
 {
     /**
      * The allowed verbs for a determinated clausule.
@@ -96,16 +96,16 @@ class MyClausule extends Clausule
      * @var array
      */
     protected $allowedVerbs = ['get', 'post'];
-    
+
     // ...
 }
 ```
 
 Let's look at an example of resource creation in the next title.
 
-## **Mutations**
+### **Mutations**
 
-Within the ecosystem, there are other types of clauses that mutate the data of its application. For example, if you want to create multiple resources of different types you could do it using a simple query. 
+Within the ecosystem, there are other types of clauses that mutate the data of its application. For example, if you want to create multiple resources of different types you could do it using a simple query.
 
 Imagine that you have a requirement in your application to create tasks, in your frontend, a javascript developer makes a nice form that allows you to create new fields to add more tasks. At the end, there is a button to save the changes. Using RestQL, you could make a request using the POST method with the following body.
 
@@ -137,9 +137,142 @@ RestQL will fill a collection of models with the submitted data. Then it will sa
 
 Finally, not only will you be able to create many records in a single request, but you can also know in advance the data that your backend will return from the client.
 
-# **Clauses available**
+# **Creating your own clauses**
 
-## **Select**
+Since version `>=2.1.1`, the developer has the possibility to build their own clauses and add actions to the query builder.
+
+```bash
+php artisan restql:clausule BetweenIdsClausules
+```
+
+This command will create a new class in the namespace `App\Restql\Clausules` with the following PHP code.
+
+```php
+<?php
+
+namespace Restql\Clausules;
+
+use Restql\Clausule;
+use Restql\MutationClausule;
+use Illuminate\Database\Eloquent\Builder as QueryBuilder;
+
+class BetweenIdsClausules extends Clausule
+{
+    /**
+     * The allowed verbs for a determinated clausule.
+     *
+     * @var array
+     */
+    protected $allowedVerbs = ['get'];
+
+    /**
+     * Implement the clausule query builder.
+     *
+     * @param \Illuminate\Database\Eloquent\Builder $builder
+     * @return void
+     */
+    public function build(QueryBuilder $builder): void
+    {
+        // Do something...
+    }
+
+    /**
+     * Throw a exception if can't build this clausule.
+     *
+     * @return void
+     */
+    protected function canBuild(): void
+    {
+        // parent::throwIfMethodIsNotAllowed(self::class);
+    }
+}
+```
+
+Take note of the build method of this class, in it, you should add your own implementations to the query constructor of the eloquent model received in the request. For example:
+
+```php
+<?php
+
+// ...
+class BetweenIdsClausules extends Clausule
+{
+    // ...
+
+    public function build(QueryBuilder $builder): void
+    {
+        // Add a where between statement to the query.
+        $builder->whereBetween('id', [10, 25]);
+    }
+
+    // ...
+}
+```
+
+Then you should make sure to record this clause in your file `config/restql.php`.
+
+```php
+<?php
+
+return [
+    // ...
+
+    'clausules' => [
+        // ...
+        'betweenIds' => BetweenIdsClausules::class
+        // ...
+    ]
+
+    // ...
+];
+```
+
+Finally, your clients would be ready to send queries like the following.
+
+```javascript
+{
+    "books": {
+        "betweenIds": true
+    }
+}
+```
+
+Also, you could refactor your code and allow to receive arguments to your clause.
+
+```php
+<?php
+
+// ...
+class BetweenIdsClausules extends Clausule
+{
+    // ...
+
+    public function build(QueryBuilder $builder): void
+    {
+        // Add a where between statement to the query.
+        $builder->whereBetween('id', $this->arguments->data());
+    }
+
+    // ...
+}
+```
+
+Allowing your clients to send a list of ids to add to the query.
+
+```javascript
+{
+    "books": {
+        "betweenIds": [1, 20]
+    }
+}
+```
+
+> Be careful with this type of code, be as cautious as possible and try to validate any data you are receiving in the arguments.
+
+Now let's see a list of clauses tested by RestQL and that come by default with the installation.
+
+# **Clauses built by RestQL**
+
+### **Select**
 
 Filter the data by the client needs only.
 
@@ -167,7 +300,7 @@ $query->select(["id", "name", "email", "age"]);
 $query->select(["id", "name"]);
 ```
 
-## **Take**
+### **Take**
 
 Set the "limit" value of the query.
 
@@ -186,7 +319,7 @@ $query->take(10);
 
 > **Important** The limit and take query builder methods may not be used when constraining eager loads.
 
-## **Where**
+### **Where**
 
 Add a basic where clause to the query.
 
@@ -221,7 +354,7 @@ $query->where("id", 100);
 $query->where($model->getKeyName(), 100);
 ```
 
-## **Sort**
+### **Sort**
 
 Sort the data by the column name.
 
@@ -255,7 +388,7 @@ $query->orderBy("name", "desc");
 $query->orderBy("name");
 ```
 
-## **With**
+### **With**
 
 The with clausule allow you to include model relationships. For example, if an model
 called `Book` has a relationship called `Author`, you will can get these data in
