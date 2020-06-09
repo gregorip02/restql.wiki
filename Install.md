@@ -23,6 +23,24 @@ php artisan restql:schema
 This will create a config file in `config/restql.php` in which you must define
 your scheme.
 
+Then, add the `RestqlAttributes` trait to your eloquent models.
+
+> This is mandatory only if your endpoint will accept create or update clausules.
+
+```php
+<?php
+
+use Illuminate\Database\Eloquent\Model;
+use Restql\Traits\RestqlAttributes;
+
+class Article extends Model
+{
+    use RestqlAttributes;
+
+    // ...
+}
+```
+
 ## **Schema definition**
 
 The scheme is the starting point, you must define a list of models with
