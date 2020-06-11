@@ -354,6 +354,40 @@ $query->where("id", 100);
 $query->where($model->getKeyName(), 100);
 ```
 
+### **WhereIn**
+
+Add a basic `where in` clause to the query.
+
+##### Json Format
+```javascript
+{
+    // Using explicit attributes
+    "whereIn": {
+        "column": "id", // Optional, default is "id"
+        "value": [1, 2, 3]
+    },
+
+    // Using implicit attributes
+    "whereIn": ["id", [1, 2, 3]],
+
+    // Using super implicit attributes, this filter by the primary key
+    "whereIn": [1, 2, 3]
+}
+```
+
+##### RestQL Implementation
+```php
+<?php
+// Using explicit attributes
+$query->whereIn("id", [1, 2, 3]);
+
+// Using implicit attributes
+$query->whereIn("id", [1, 2, 3]);
+
+// Using super implicit attributes, this filter by the primary key
+$query->whereIn($model->getKeyName(), [1, 2, 3]);
+```
+
 ### **Sort**
 
 Sort the data by the column name.
