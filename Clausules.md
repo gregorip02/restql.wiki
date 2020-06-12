@@ -356,7 +356,7 @@ $query->where($model->getKeyName(), 100);
 
 ### **WhereIn**
 
-Add a basic `where in` clause to the query.
+Add `where in` statement to the query.
 
 ##### Json Format
 ```javascript
@@ -386,6 +386,40 @@ $query->whereIn("id", [1, 2, 3]);
 
 // Using super implicit attributes, this filter by the primary key
 $query->whereIn($model->getKeyName(), [1, 2, 3]);
+```
+
+### **WhereNotIn**
+
+Add `where not in` statement to the query.
+
+##### Json Format
+```javascript
+{
+    // Using explicit attributes
+    "whereNotIn": {
+        "column": "id", // Optional, default is "id"
+        "value": [3, 2, 1]
+    },
+
+    // Using implicit attributes
+    "whereNotIn": ["id", [3, 2, 1]],
+
+    // Using super implicit attributes, this filter by the primary key
+    "whereNotIn": [3, 2, 1]
+}
+```
+
+##### RestQL Implementation
+```php
+<?php
+// Using explicit attributes
+$query->whereNotIn("id", [3, 2, 1]);
+
+// Using implicit attributes
+$query->whereNotIn("id", [3, 2, 1]);
+
+// Using super implicit attributes, this filter by the primary key
+$query->whereNotIn($model->getKeyName(), [3, 2, 1]);
 ```
 
 ### **Sort**
